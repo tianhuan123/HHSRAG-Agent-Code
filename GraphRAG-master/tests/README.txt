@@ -1,0 +1,9 @@
+本案例来自r1.zip，2WikiMultiHopQA证据接入小规模测试。
+问题ID：2WikiMultiHopQA:71530df00bdb11eba7f7acde48001122
+只有new_after预测；没有该题更新前预测。
+协议facts_modified=false，无新旧答案替换。
+Parkway Place案例未出现在本压缩包。
+上下文包含12条证据，E1/E2组成可由文本核对的支持链；此链为根据原文整理，不声称是模型内部推理轨迹。
+生成提示词、原始响应、完整单题详情均保留。
+动态QSDS启用并计算得分；结构决策applied=false，原因update_delta_below_threshold。不能将答对归因于结构提升。
+电影片段在dynamic_chunk_keys中；缺少完整更新清单及该题更新前上下文，不能独立还原逐文档更新前后状态。

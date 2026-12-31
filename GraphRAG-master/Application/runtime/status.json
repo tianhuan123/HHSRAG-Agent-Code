@@ -1,0 +1,21 @@
+{
+  "document_count": 16,
+  "normalized_document_count": 1,
+  "normalized_path": "D:\\Program Files (x86)\\pythonTest\\GraphRAG-master\\Application\\runtime\\parsed_docs\\normalized_documents.json",
+  "chunk_count": 16,
+  "entity_count": 10,
+  "micro_hyperedge_count": 7,
+  "theme_hyperedge_count": 16,
+  "embedding_dim": 384,
+  "index_status": "已构建",
+  "core_status": "Ready",
+  "build_logs": [
+    "23:03:25 多类型文档解析完成：1 个标准化文档",
+    "23:03:25 标准 JSON 已生成：normalized_documents.json",
+    "23:03:25 GraphRAG 核心初始化完成",
+    "23:03:25 实体抽取完成：10 个实体",
+    "23:03:25 层级超图构建完成：微观超边 7 条，主题超边 16 条",
+    "23:03:25 HHGCL / 双曲索引流程完成",
+    "23:03:25 知识库构建完成"
+  ]
+}

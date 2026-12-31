@@ -1,0 +1,101 @@
+{
+  "support_doc_ids": [
+    "doc-9dae9b40403d18485161ef56",
+    "doc-ebad21cd2874f0316fa92b9d"
+  ],
+  "stages": {
+    "initial_retrieval": {
+      "support_docs_hit": [
+        "doc-9dae9b40403d18485161ef56",
+        "doc-ebad21cd2874f0316fa92b9d"
+      ],
+      "support_docs_not_observed": [],
+      "document_recall_observed": 1.0,
+      "unmapped_chunks": 0,
+      "ambiguous_chunks": 0,
+      "mapping_complete": true
+    },
+    "fusion_before_rerank": {
+      "support_docs_hit": [
+        "doc-9dae9b40403d18485161ef56",
+        "doc-ebad21cd2874f0316fa92b9d"
+      ],
+      "support_docs_not_observed": [],
+      "document_recall_observed": 1.0,
+      "unmapped_chunks": 0,
+      "ambiguous_chunks": 0,
+      "mapping_complete": true
+    },
+    "fusion_after_rerank": {
+      "support_docs_hit": [
+        "doc-9dae9b40403d18485161ef56",
+        "doc-ebad21cd2874f0316fa92b9d"
+      ],
+      "support_docs_not_observed": [],
+      "document_recall_observed": 1.0,
+      "unmapped_chunks": 0,
+      "ambiguous_chunks": 0,
+      "mapping_complete": true
+    },
+    "final_fusion": {
+      "support_docs_hit": [
+        "doc-9dae9b40403d18485161ef56",
+        "doc-ebad21cd2874f0316fa92b9d"
+      ],
+      "support_docs_not_observed": [],
+      "document_recall_observed": 1.0,
+      "unmapped_chunks": 0,
+      "ambiguous_chunks": 0,
+      "mapping_complete": true
+    },
+    "generation_context": {
+      "support_docs_hit": [
+        "doc-9dae9b40403d18485161ef56",
+        "doc-ebad21cd2874f0316fa92b9d"
+      ],
+      "support_docs_not_observed": [],
+      "document_recall_observed": 1.0,
+      "unmapped_chunks": 0,
+      "ambiguous_chunks": 0,
+      "mapping_complete": true
+    },
+    "before_selectivity": {
+      "support_docs_hit": [
+        "doc-9dae9b40403d18485161ef56",
+        "doc-ebad21cd2874f0316fa92b9d"
+      ],
+      "support_docs_not_observed": [],
+      "document_recall_observed": 1.0,
+      "unmapped_chunks": 0,
+      "ambiguous_chunks": 0,
+      "mapping_complete": true
+    },
+    "after_selectivity": {
+      "support_docs_hit": [
+        "doc-9dae9b40403d18485161ef56",
+        "doc-ebad21cd2874f0316fa92b9d"
+      ],
+      "support_docs_not_observed": [],
+      "document_recall_observed": 1.0,
+      "unmapped_chunks": 0,
+      "ambiguous_chunks": 0,
+      "mapping_complete": true
+    },
+    "after_structural_decision": {
+      "support_docs_hit": [
+        "doc-9dae9b40403d18485161ef56",
+        "doc-ebad21cd2874f0316fa92b9d"
+      ],
+      "support_docs_not_observed": [],
+      "document_recall_observed": 1.0,
+      "unmapped_chunks": 0,
+      "ambiguous_chunks": 0,
+      "mapping_complete": true
+    }
+  },
+  "document_status": {
+    "doc-9dae9b40403d18485161ef56": "present_in_context",
+    "doc-ebad21cd2874f0316fa92b9d": "present_in_context"
+  },
+  "note": "Document provenance only, not sentence-level or semantic support. Unmapped/ambiguous chunks make absence uncertain; disjoint excerpts may omit required facts."
+}

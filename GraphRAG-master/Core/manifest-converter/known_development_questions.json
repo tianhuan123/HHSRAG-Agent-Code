@@ -1,0 +1,247 @@
+{
+  "dataset": "2WikiMultiHopQA",
+  "old_questions": [
+    {
+      "id": "2WikiMultiHopQA:48b29e2c0bb011ebab90acde48001122",
+      "question": "Who is Sir Tancred Robinson, 3Rd Baronet's paternal grandfather?"
+    },
+    {
+      "id": "2WikiMultiHopQA:ca9bb77b08fb11ebbdacac1f6bf848b6",
+      "question": "Which magazine was established first, Urbe Bikini or Los Angeles Times Magazine?"
+    },
+    {
+      "id": "2WikiMultiHopQA:5cd23bea0bda11eba7f7acde48001122",
+      "question": "Where was the director of film Tumbleweed (Film) born?"
+    },
+    {
+      "id": "2WikiMultiHopQA:a1c37dc40bdd11eba7f7acde48001122",
+      "question": "Where does Michael Reagan's mother work at?"
+    },
+    {
+      "id": "2WikiMultiHopQA:9baa8eb00bdc11eba7f7acde48001122",
+      "question": "Where was the place of death of the director of film Girl Loves Boy?"
+    },
+    {
+      "id": "2WikiMultiHopQA:f0d6f50c08eb11ebbda7ac1f6bf848b6",
+      "question": "Who is older, Alex Barris or Eneill Buitendag?"
+    },
+    {
+      "id": "2WikiMultiHopQA:379236180bdb11eba7f7acde48001122",
+      "question": "Where does the director of film Le Trio En Si Bémol work at?"
+    },
+    {
+      "id": "2WikiMultiHopQA:e4e02a240bda11eba7f7acde48001122",
+      "question": "Who is the father of the director of film Wonders Of The Sea 3D?"
+    },
+    {
+      "id": "2WikiMultiHopQA:71ec1d80087811ebbd67ac1f6bf848b6",
+      "question": "Which film has the director who died later, The Power Of The Weak or Comedians Of Life?"
+    },
+    {
+      "id": "2WikiMultiHopQA:1ee81a3c08c611ebbd90ac1f6bf848b6",
+      "question": "Which film has the director born earlier, Cattle King or Janma Janmada Anubandha?"
+    },
+    {
+      "id": "2WikiMultiHopQA:0a795a4008a111ebbd78ac1f6bf848b6",
+      "question": "Which film has the director who died earlier, School For Girls or I, His Father?"
+    },
+    {
+      "id": "2WikiMultiHopQA:fabd196d08b311ebbd86ac1f6bf848b6",
+      "question": "Which film was released more recently, En Kadamai or The Last Testament?"
+    },
+    {
+      "id": "2WikiMultiHopQA:61f9bff8089711ebbd77ac1f6bf848b6",
+      "question": "Which film has the director who was born later, The Silver Treasure or Taxi To Paradise?"
+    },
+    {
+      "id": "2WikiMultiHopQA:69bcf1c00bd911eba7f7acde48001122",
+      "question": "Which country the trumpeter of Paper Bird is from?"
+    },
+    {
+      "id": "2WikiMultiHopQA:c9238c7c0bda11eba7f7acde48001122",
+      "question": "What nationality is the director of film Daytime Wives?"
+    },
+    {
+      "id": "2WikiMultiHopQA:182ecc9a0baf11ebab90acde48001122",
+      "question": "Who is the paternal grandmother of Sigrid Of Sweden (1566–1633)?"
+    },
+    {
+      "id": "2WikiMultiHopQA:20dc870c08c011ebbd8aac1f6bf848b6",
+      "question": "Who was born first out of Gilles Marguet and P. K. Abdul Aziz?"
+    },
+    {
+      "id": "2WikiMultiHopQA:90a97f7308c011ebbd8aac1f6bf848b6",
+      "question": "Which film has the director who was born earlier, I'Ll Be Yours or The Long Teeth?"
+    },
+    {
+      "id": "2WikiMultiHopQA:406a4ee00bb011ebab90acde48001122",
+      "question": "Who is the sibling-in-law of Tharrawaddy Min?"
+    },
+    {
+      "id": "2WikiMultiHopQA:a4721ae4092f11ebbdaeac1f6bf848b6",
+      "question": "Which film was released earlier, Robotech: The Movie or Lakeeran?"
+    },
+    {
+      "id": "2WikiMultiHopQA:3936b1500bdc11eba7f7acde48001122",
+      "question": "Where did Julia Drusilla's father die?"
+    },
+    {
+      "id": "2WikiMultiHopQA:7d0964160bd911eba7f7acde48001122",
+      "question": "Where was the performer of song Only You (Cee Lo Green Song) born?"
+    },
+    {
+      "id": "2WikiMultiHopQA:5cb7bdda0bb011ebab90acde48001122",
+      "question": "Who is the paternal grandfather of Johann Adolf Ii, Duke Of Saxe-Weissenfels?"
+    },
+    {
+      "id": "2WikiMultiHopQA:07e964920bde11eba7f7acde48001122",
+      "question": "Where was the husband of Caterina Visconti born?"
+    },
+    {
+      "id": "2WikiMultiHopQA:5331ddd80bdb11eba7f7acde48001122",
+      "question": "When did Élisabeth Sophie De Lorraine's husband die?"
+    },
+    {
+      "id": "2WikiMultiHopQA:078c06a00baf11ebab90acde48001122",
+      "question": "Who is the paternal grandfather of Charlotte Bacon?"
+    },
+    {
+      "id": "2WikiMultiHopQA:71a1099a0bb011ebab90acde48001122",
+      "question": "Who is the paternal grandfather of Khalifa Bin Jassim Al Thani?"
+    },
+    {
+      "id": "2WikiMultiHopQA:27c9e0800bdd11eba7f7acde48001122",
+      "question": "Which country Padmavati (Wife Of Ashoka)'s husband is from?"
+    },
+    {
+      "id": "2WikiMultiHopQA:f207afbc092311ebbdaeac1f6bf848b6",
+      "question": "Which film was released more recently, Venky or Tender Mercies?"
+    },
+    {
+      "id": "2WikiMultiHopQA:e0420603099511ebbdb0ac1f6bf848b6",
+      "question": "Are Haiduan Railway Station and Baoshan Railway Station located in the same country?"
+    },
+    {
+      "id": "2WikiMultiHopQA:d799f6e5094411ebbdaeac1f6bf848b6",
+      "question": "Which film was released more recently, Thru Different Eyes or Ponmanam?"
+    },
+    {
+      "id": "2WikiMultiHopQA:b29a53de08db11ebbd9cac1f6bf848b6",
+      "question": "Which film has the director who died earlier, The Woman With The Orchid or Helicopter Canada?"
+    },
+    {
+      "id": "2WikiMultiHopQA:2bf61f58088a11ebbd6eac1f6bf848b6",
+      "question": "Which film whose director was born first, Great West End Theatres or My Own True Love?"
+    },
+    {
+      "id": "2WikiMultiHopQA:e1723c0e0baf11ebab90acde48001122",
+      "question": "Who is Nikolai Paus's mother?"
+    },
+    {
+      "id": "2WikiMultiHopQA:9b7d83a2087611ebbd67ac1f6bf848b6",
+      "question": "Did Arvid Hallén and Einar Diesen have the same nationality?"
+    },
+    {
+      "id": "2WikiMultiHopQA:eabb0b1e0bdd11eba7f7acde48001122",
+      "question": "When did Arthur Maxwell, 11Th Baron Farnham's father die?"
+    },
+    {
+      "id": "2WikiMultiHopQA:e2daf4e80bda11eba7f7acde48001122",
+      "question": "Where was the husband of Lilian, Princess Of Réthy born?"
+    },
+    {
+      "id": "2WikiMultiHopQA:5b64d94a0bb011ebab90acde48001122",
+      "question": "Who is Donald Ferlys Wilson Baden-Powell's paternal grandfather?"
+    },
+    {
+      "id": "2WikiMultiHopQA:13476e200bdd11eba7f7acde48001122",
+      "question": "What is the place of birth of the director of film The Blue And White Lion?"
+    },
+    {
+      "id": "2WikiMultiHopQA:acb0fe5608a311ebbd7bac1f6bf848b6",
+      "question": "Which film has the director died earlier, Thanks For The Buggy Ride or The Dead Wedding Guest?"
+    },
+    {
+      "id": "2WikiMultiHopQA:550e155008dd11ebbd9dac1f6bf848b6",
+      "question": "Which film has the director died earlier, The Devil'S Gondola or Rooney (Film)?"
+    },
+    {
+      "id": "2WikiMultiHopQA:480e8626089911ebbd77ac1f6bf848b6",
+      "question": "Which film has the director who was born later, Tammy And The T-Rex or Mathru Bhoomi?"
+    },
+    {
+      "id": "2WikiMultiHopQA:94642161091b11ebbdaeac1f6bf848b6",
+      "question": "Which film was released more recently, The White Planet or The Glass Sphinx?"
+    },
+    {
+      "id": "2WikiMultiHopQA:c6a69b620bdd11eba7f7acde48001122",
+      "question": "What nationality is Walter Chetwynd, 1St Viscount Chetwynd's father?"
+    },
+    {
+      "id": "2WikiMultiHopQA:4c19dfa4087111ebbd63ac1f6bf848b6",
+      "question": "Which film has the director born later, When The Village Music Plays On Sunday Nights or I Will Walk Like A Crazy Horse?"
+    },
+    {
+      "id": "2WikiMultiHopQA:b289744808b911ebbd88ac1f6bf848b6",
+      "question": "Who is older, Pascal Charrière or James T. Ronald?"
+    },
+    {
+      "id": "2WikiMultiHopQA:a8f3ff980bdc11eba7f7acde48001122",
+      "question": "Where was the place of burial of Yakov Dzhugashvili's mother?"
+    },
+    {
+      "id": "2WikiMultiHopQA:fc132eba0baf11ebab90acde48001122",
+      "question": "Who is the paternal grandfather of Thankmar?"
+    },
+    {
+      "id": "2WikiMultiHopQA:3b2db90a093011ebbdaeac1f6bf848b6",
+      "question": "Which film was released more recently, Dans La Vie Tout S'Arrange or A Girl From Hunan?"
+    },
+    {
+      "id": "2WikiMultiHopQA:505a63d40bd911eba7f7acde48001122",
+      "question": "Where was the place of death of Abu'L-Hasan Ali Ibn Al-Ikhshid's father?"
+    },
+    {
+      "id": "2WikiMultiHopQA:6857f74b095d11ebbdaeac1f6bf848b6",
+      "question": "Which film was released first, The Night Comes For Us or Space Buddies?"
+    },
+    {
+      "id": "2WikiMultiHopQA:b98f095208ca11ebbd92ac1f6bf848b6",
+      "question": "Do both The Wizard Of Speed And Time and Term Life films have the directors from the same country?"
+    },
+    {
+      "id": "2WikiMultiHopQA:2067aa8e087211ebbd64ac1f6bf848b6",
+      "question": "Which film has the director who died later, The Crucial Test or When The Bells Sound Clearly?"
+    },
+    {
+      "id": "2WikiMultiHopQA:a0c452c0088d11ebbd70ac1f6bf848b6",
+      "question": "Which film has the director died later, The Wife Of An Important Man or Jänken?"
+    },
+    {
+      "id": "2WikiMultiHopQA:11562eb0090711ebbdadac1f6bf848b6",
+      "question": "Are both Son Of Rambow and From Bedrooms To Billions from the same country?"
+    },
+    {
+      "id": "2WikiMultiHopQA:781e14220bdb11eba7f7acde48001122",
+      "question": "Where did Archduchess Maria Theresa Of Austria (1862–1933)'s father die?"
+    },
+    {
+      "id": "2WikiMultiHopQA:a8dae70109a511ebbdb0ac1f6bf848b6",
+      "question": "Which song was released more recently, Ein Schöner Tag or Me And You Versus The World?"
+    },
+    {
+      "id": "2WikiMultiHopQA:91c13a780bd911eba7f7acde48001122",
+      "question": "Which country Stratonice Of Macedon's father is from?"
+    },
+    {
+      "id": "2WikiMultiHopQA:94873b220bd911eba7f7acde48001122",
+      "question": "Where was the mother of Francis Ii Of France born?"
+    },
+    {
+      "id": "2WikiMultiHopQA:01a204d20bb011ebab90acde48001122",
+      "question": "Who is the paternal grandfather of James Of Avesnes?"
+    }
+  ],
+  "updated_questions": [],
+  "note": "Known 40 development questions plus 20 completed validation questions; supplement with local history."
+}

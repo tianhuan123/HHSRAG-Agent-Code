@@ -1,0 +1,109 @@
+{
+  "unique_wrong_questions": 9,
+  "cases": [
+    {
+      "case": 1,
+      "question_id": "2WikiMultiHopQA:qsha256-dad42c46c95b21587006473b9e6931709b35116422875610acabbdd884d3937e",
+      "question": "Does the Sporting News article claim that Caesars Sportsbook offers a cash-out option for early bet settlement, while the CBSSports.com and the second Sporting News article both focus on Caesars Sportsbook providing a welcome bonus offer for new customers?",
+      "categories": [
+        "document_coverage_incomplete"
+      ],
+      "context_document_recall": [
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    {
+      "case": 2,
+      "question_id": "2WikiMultiHopQA:qsha256-d45b677426c857a555361d693a6db37757ffd07852fa4fd74495c1d06d9a6587",
+      "question": "Did the Sporting News report on FC Cincinnati's achievement before The Roar | Sports Writers Blog mentioned Aston Villa's victory over Fulham?",
+      "categories": [
+        "document_coverage_incomplete"
+      ],
+      "context_document_recall": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": 3,
+      "question_id": "2WikiMultiHopQA:qsha256-c259b9e77954258a8152a9ea315beb8fdd7d34b657d44923ffc2bbeb3f6b3590",
+      "question": "Does the article from Cnbc | World Business News Leader suggest that businesses selling on Amazon are setting non-competitive prices, while the article from The Verge indicates that eBay offers a price-matching policy that includes a coupon for the difference plus an additional incentive?",
+      "categories": [
+        "facts_or_generation_or_annotation_need_review"
+      ],
+      "context_document_recall": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "case": 4,
+      "question_id": "2WikiMultiHopQA:qsha256-e27c681e1a4392fbb62910bf3faf1eb236ef883e0844ce6eefaa249a69290588",
+      "question": "Between the report from 'The Verge' on 2023-11-24 and the report from 'Wired' on 2023-11-25, is there consistency in the focus on the utility of charging devices such as 'Universal travel adapters' and '10,000-mAh capacity power bank' during Black Friday sales?",
+      "categories": [
+        "facts_or_generation_or_annotation_need_review"
+      ],
+      "context_document_recall": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "case": 5,
+      "question_id": "2WikiMultiHopQA:qsha256-be3cefa6b6d58b43b81acee9b9bebda50262f6ce0f8b4928c763c7eec4dd549a",
+      "question": "Was the reporting on Valve's improvements to the Steam Deck hardware inconsistent after the Polygon report on Valve's updates to the Steam Deck hardware published on a date other than November 9, 2023, and the Engadget review of the Steam Deck OLED version published on the same date?",
+      "categories": [
+        "facts_or_generation_or_annotation_need_review"
+      ],
+      "context_document_recall": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "case": 6,
+      "question_id": "2WikiMultiHopQA:qsha256-ef084f2f2bc35320c6469ae4dbede95852fa75e3ddf1aa60d6945f5a0cd94027",
+      "question": "After the report by The Age on October 22, 2023, discussing the fairness of Google Search's dominance, did TechCrunch maintain consistency in reporting on Google's competitive practices in their November 6, 2023, article about Epic Games' antitrust battle with Google and the December 15, 2023, article about a news publisher's antitrust suit against Google?",
+      "categories": [
+        "document_coverage_incomplete"
+      ],
+      "context_document_recall": [
+        0.6666666666666666
+      ]
+    },
+    {
+      "case": 7,
+      "question_id": "2WikiMultiHopQA:qsha256-145cc8296d13a3d511ecf29f0e74473542ed673ce61949615e93b0526a7faf9b",
+      "question": "Has the approach to presenting prop bets to bettors by Sporting News remained consistent between the report on NBA prop bets published on October 2, 2023, and the report on NCAAF bowl season prop bets published later?",
+      "categories": [
+        "facts_or_generation_or_annotation_need_review"
+      ],
+      "context_document_recall": [
+        1.0
+      ]
+    },
+    {
+      "case": 8,
+      "question_id": "2WikiMultiHopQA:qsha256-c73da8e955b2ce407cc7d89502a2d2377cdfe8015cb9d38ee1d6d2f7c217499b",
+      "question": "Does the article from Fortune claim that Alameda Research's business practices with FTX were legal, while the article from The Verge suggests that Alameda Research had a negative balance that exceeded FTX's revenue, indicating potential financial issues?",
+      "categories": [
+        "document_coverage_incomplete"
+      ],
+      "context_document_recall": [
+        0.5
+      ]
+    },
+    {
+      "case": 9,
+      "question_id": "2WikiMultiHopQA:qsha256-f9a25483df9cfa689b1f451580df0f0f5391de03794137b0ced0d490e30af49a",
+      "question": "Did the FOX News - Entertainment article attribute the factors that helped Robin Williams overcome his drug addiction to the same life events as the pre-fight issues faced by Oliver McCall mentioned in the TalkSport article?",
+      "categories": [
+        "document_coverage_incomplete"
+      ],
+      "context_document_recall": [
+        0.5
+      ]
+    }
+  ]
+}

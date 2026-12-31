@@ -1,0 +1,47 @@
+llm:
+  # 大语言模型（LLM）的 API 类型，可选择 "open_llm" 或 "openai"，这里设置为 "open_llm"
+  api_type: "openai" # or openai
+  # 大语言模型 API 的基础 URL，需替换为实际有效的地址
+  #base_url: 'https://api.deepseek.com'
+  base_url: 'https://api.deepseek.com'#/v3.1_terminus_expires_on_20251015'
+  # 所使用的大语言模型名称，需替换为具体的模型标识
+  model: "deepseek-flash"#替换为chat，reasoner
+  # 访问大语言模型 API 的密钥，需替换为有效的 API 密钥
+  api_key: "api_key"
+
+embedding:
+  # 嵌入模型的 API 类型，可选择 "hf"（Hugging Face）、"ollama" 或 "openai"，这里设置为 "hf"
+  api_type: "hf"  # or  ollama / openai.
+  # 嵌入模型 API 的基础 URL，可设置为转发 URL 或其他大语言模型 URL，当前已注释掉，需根据实际情况配置
+  # base_url: "https://cfcus02.opapi.win/v1"  # or forward url / other llm url
+  # 访问嵌入模型 API 的密钥，需替换为有效的 API 密钥，使用本地模型api空
+  api_key: ""
+  # 所使用的嵌入模型名称，需替换为具体的模型标识,使用本地嵌入模型all - MiniLM-L6-v2
+  model: "D:/Program Files (x86)/modelcache/all-MiniLM-L6-v2"
+  # 缓存目录，用于存储模型相关的缓存数据，这里为空字符串，可根据需要设置具体路径
+  cache_folder: "D:/Program Files (x86)/modelcache"
+## 原来的配置
+# #嵌入向量的维度，设置为 1024
+#  dimensions: 1024
+#  # 模型能够处理的最大 token 数量，设置为 8102
+#  max_token_size: 8102
+#  # 嵌入操作的批处理大小，即每次处理 128 个数据项
+#  embed_batch_size: 128
+#  # 嵌入函数的最大异步处理数量，设置为 16
+#  embedding_func_max_async: 16
+  # 嵌入向量的维度，设置为 384
+  dimensions: 384
+  # 模型能够处理的最大 token 数量，设置为 256
+  max_token_size: 256
+  # 嵌入操作的批处理大小，即每次处理 128 个数据项
+  embed_batch_size: 128
+  # 嵌入函数的最大异步处理数量，设置为 16
+  embedding_func_max_async: 16
+
+# 数据根目录，所有数据相关的文件或目录的根路径，需替换为实际的数据根目录路径
+data_root:  "D:/Program Files (x86)/pythonTest/GraphRAG-master/Data" # Root directory for data
+
+# 工作目录，用于存储实验结果的目录，这里设置为当前目录（./）
+working_dir: ./exp # Result directory for the experiment
+# 实验名称，可根据具体实验需求设置名称，当前为空
+exp_name: graph_test10 # Experiment name

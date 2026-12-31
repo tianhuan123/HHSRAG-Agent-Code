@@ -1,0 +1,124 @@
+use_entities_vdb: True
+use_relations_vdb: False
+llm_model_max_token_size: 32768
+use_entity_link_chunk: False
+enable_graph_augmentation: True #True
+
+index_name: hhs_graph
+vdb_type: hyperbolic_hnsw
+index:
+  hnsw_m: 32
+  ef_search: 64
+  c: 1.0
+## ✅ 必须补：embedding
+#embedding:
+#  api_type: openai
+#  model: text-embedding-3-large
+#  embedding_dim: 3072
+
+# ✅ 建议：根层 query_type 给 BaseQuery 用
+query_type: qa
+
+# ✅ 建议：根层 top_k（否则你 HhsQuery/MvclQuery 可能读不到 retriever.top_k）
+top_k: 10
+
+chunk:
+  chunk_token_size: 1200
+  chunk_overlap_token_size: 100
+  token_model: gpt-4o-mini
+  chunk_method: chunking_by_token_size
+
+graph:
+
+  # ===== 路线 A：macro =====
+  hhs_macro_type: tree              # hash | tree | semantic | hybrid
+  hhs_macro_cluster_k: 16
+  hhs_macro_min_chunks: 2
+
+  # ===== 路线 A：node depth =====
+  hhs_node_depth_type: hybrid       # zero | tree | df | hybrid
+  hhs_depth_alpha: 0.5
+  hhs_depth_beta: 0.5
+
+  # ===== 路线 A：hierarchy loss =====
+  hhs_hierarchy_loss_type: pairwise # none | radial | pairwise | pairwise_crossview
+  hhs_hierarchy_margin: 0.08           #0.08 0.10 0.12
+  hhgcl_lambda_hier: 1.0
+  hhgcl_r_max: 0.95
+  hierarchy_loss_impl: trainer   # trainer | encoder
+
+  # ===== 训练/分析 =====
+  hhs_log_structure_stats: true
+  hhs_save_train_history: true
+
+  manifold_name: poincare #hyperboloid | poincare
+  encoder_type: hhs_encoder_v2 #baseline_hhgnn | hhs_encoder_v2
+  optimizer_type: riemannian_adam #adam | riemannian_adam
+  use_layerwise_curvature: true #true | false
+
+  hhgcl_hidden_dims: [256, 384] #可选[256, 384]，[256, 384],[384, 384]
+  layer_curvatures: [1.0, 1.0]
+  hhgcl_lr: 0.001
+
+  hhs_entity_max_df_ratio: 0.25
+  hhs_entity_min_len: 2
+  hhs_filter_year_entity: True
+  hhs_filter_numeric_entity: True
+  graph_type: hhs_graph
+  hhs_auto_train: True #true
+  hhs_c: 1.0
+  hhs_hidden: 384
+  hhs_layers: 2
+  hhgcl_epochs: 200
+  hhgcl_temperature: 0.2
+
+  force: True
+  extract_two_step: True
+  enable_edge_keywords: True
+  enable_entity_description: True
+  enable_entity_type: True
+  enable_edge_description: True
+  enable_edge_name: True
+  reduction_dimension: 5
+  random_seed: 224
+
+retriever:
+  hhs_fusion_mode: "rrf"   # 可选: linear / rrf
+  local_full_top_k: 60
+  query_type: hhs_query
+  enable_local: True
+  use_entity_similarity_for_ppr: True
+  top_k_entity_for_ppr: 10
+  node_specificity: True
+  damping: 0.1
+  multiview_similarity: True
+
+query:
+  subject_bonus: 0.15
+  entity_lexical_bonus: 0.20
+  entity_lexical_penalty: 0.05
+  chunk_lexical_bonus: 0.20
+  chunk_lexical_penalty: 0.05
+  lexical_supplement_top_k: 5
+  lexical_scan_limit: 2000
+  title_supplement_top_k: 10
+  occ_vote_top_k: 5
+
+  query_type: qa
+  retrieve_top_k: 40 #40
+  final_top_k: 10 #15
+  w_global: 0.5
+  w_local: 0.5
+  top_k_entity: 30
+
+  enable_hybrid_query: True
+  augmentation_ppr: True
+  response_type: Multiple Paragraphs
+  community_information: True
+  #retrieve_top_k: 20
+  use_global_query: True
+  use_keywords: True
+  tree_search: True
+  entities_max_tokens: 2000
+  relationships_max_tokens: 2000
+  max_ir_steps: 2

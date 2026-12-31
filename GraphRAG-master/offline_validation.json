@@ -1,0 +1,35 @@
+{
+  "checked_records": 90,
+  "julia": [
+    {
+      "mode": "path",
+      "same_document_order_and_ids": true,
+      "germanicus": [
+        {
+          "chars": 1908,
+          "contains_antioch": true
+        }
+      ]
+    },
+    {
+      "mode": "selective",
+      "same_document_order_and_ids": true,
+      "germanicus": [
+        {
+          "chars": 1908,
+          "contains_antioch": true
+        }
+      ]
+    },
+    {
+      "mode": "regex",
+      "same_document_order_and_ids": true,
+      "germanicus": [
+        {
+          "chars": 2171,
+          "contains_antioch": true
+        }
+      ]
+    }
+  ]
+}

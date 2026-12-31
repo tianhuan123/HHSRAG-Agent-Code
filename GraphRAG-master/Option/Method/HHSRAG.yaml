@@ -1,0 +1,357 @@
+use_entities_vdb: True
+use_relations_vdb: False
+llm_model_max_token_size: 32768
+use_entity_link_chunk: False
+enable_graph_augmentation: True #True
+
+index_name: hhs_graph
+vdb_type: hyperbolic_hnsw
+index:
+  hnsw_m: 32
+  ef_search: 64
+  c: 1.0
+
+llm:
+  max_token: 16384
+  stream: false
+## ✅ 必须补：embedding
+#embedding:
+#  api_type: openai
+#  model: text-embedding-3-large
+#  embedding_dim: 3072
+
+# ✅ 建议：根层 query_type 给 BaseQuery 用
+query_type: qa
+
+# ✅ 建议：根层 top_k（否则你 HhsQuery/MvclQuery 可能读不到 retriever.top_k）
+top_k: 10
+
+chunk:
+  chunk_token_size: 1200
+  chunk_overlap_token_size: 100
+  token_model: gpt-4o-mini
+  chunk_method: chunking_by_token_size
+
+graph:
+  # ===== 路线 A：macro =====
+  hhs_macro_type: tree              # hash | tree | semantic | hybrid
+  hhs_macro_cluster_k: 16
+  hhs_macro_min_chunks: 2
+
+  # ===== 路线 A：node depth =====
+  hhs_node_depth_type: hybrid       # zero | tree | df | hybrid
+  hhs_depth_alpha: 0.5
+  hhs_depth_beta: 0.5
+
+  # ===== 路线 A：hierarchy loss =====
+  hhs_hierarchy_loss_type: pairwise_crossview # none | radial | pairwise | pairwise_crossview
+  hhs_hierarchy_margin: 0.08           #0.08 0.10 0.12
+  hhgcl_lambda_hier: 1.0
+  hhgcl_r_max: 0.95
+  hierarchy_loss_impl: trainer   # trainer | encoder
+  #构造 N×N 全量矩阵的 _pairwise_order_loss() 改成了混合采样版 pairwise
+  pair_sample_size: 4096
+  pair_depth_bins: 16
+  pair_cross_min_bin_gap: 2
+  pair_hard_candidate_multiplier: 4
+  log_sanity_every: 10
+  sanity_num_buckets: 8
+  pair_theme_min_bin_gap: 1
+  pair_theme_max_pairs_per_group: 8
+  #参数比例，pair_adjacent_ratio + pair_hard_ratio + pair_parent_ratio + pair_theme_ratio + cross=1
+  pair_adjacent_ratio: 0.5 #默认0.6
+  pair_hard_ratio: 0.1 #默认0.1
+  pair_parent_ratio: 0.1
+  pair_theme_ratio: 0.0
+
+  hard_mining_mode: structure_aware #"mixed"   # mixed / structure_aware
+  #hhs_encoder_pairwise_crossview_structureaware_p0.5_c0.5 较稳定的一组参数
+  hard_parent_ratio: 0.5
+  hard_theme_ratio: 0.0
+  hard_cross_ratio: 0.5
+
+  hard_parent_candidate_multiplier: 4
+  hard_theme_candidate_multiplier: 4
+  hard_cross_candidate_multiplier: 4
+
+  hard_enable_parent_fallback: true
+  hard_enable_theme_fallback: true
+
+
+  # ===== 训练/分析 =====
+  hhs_log_structure_stats: true
+  hhs_save_train_history: true
+
+  manifold_name: poincare #hyperboloid | poincare
+  encoder_type: hhs_encoder_v2 #baseline_hhgnn | hhs_encoder_v2
+  optimizer_type: riemannian_adam #adam | riemannian_adam
+  use_layerwise_curvature: true #true | false
+
+  hhgcl_hidden_dims: [ 256, 384 ] #可选[256, 384]，[256, 384],[384, 384]
+  layer_curvatures: [ 1.0, 1.0 ]
+  hhgcl_lr: 0.001
+
+  hhs_entity_max_df_ratio: 0.25
+  hhs_entity_min_len: 2
+  hhs_filter_year_entity: True
+  hhs_filter_numeric_entity: True
+  graph_type: hhs_graph
+  hhs_auto_train: True #true
+  hhs_c: 1.0
+  hhs_hidden: 384
+  hhs_layers: 2
+  hhgcl_epochs: 500
+  hhgcl_temperature: 0.2
+# ===== contrastive loss =====
+  contrastive_mode: sampled
+  contrastive_sample_size: 2048
+  contrastive_num_negatives: 255
+  contrastive_bidirectional: true
+
+  force: True
+  extract_two_step: True
+  enable_edge_keywords: True
+  enable_entity_description: True
+  enable_entity_type: True
+  enable_edge_description: True
+  enable_edge_name: True
+  reduction_dimension: 5
+  random_seed: 224
+
+retriever:
+  hhs_fusion_mode: "rrf"   # 可选: linear / rrf
+  local_full_top_k: 60
+  query_type: hhs_query
+  enable_local: True
+  use_entity_similarity_for_ppr: True
+  top_k_entity_for_ppr: 10
+  node_specificity: True
+  damping: 0.1
+  multiview_similarity: True
+
+query:
+  # ===== baseline lexical / rerank =====
+  subject_bonus: 0.15
+  entity_lexical_bonus: 0.20
+  entity_lexical_penalty: 0.05
+  chunk_lexical_bonus: 0.20
+  chunk_lexical_penalty: 0.05
+  lexical_supplement_top_k: 5
+  lexical_scan_limit: 2000
+  title_supplement_top_k: 10
+  occ_vote_top_k: 5
+
+  query_type: qa
+  retrieve_top_k: 40 #40
+  final_top_k: 10 #15
+  w_global: 0.5
+  w_local: 0.5
+  top_k_entity: 30
+
+  enable_hybrid_query: True
+  augmentation_ppr: True
+  response_type: Multiple Paragraphs
+  community_information: True
+  #retrieve_top_k: 20
+  use_global_query: True
+  use_keywords: True
+  tree_search: True
+  entities_max_tokens: 2000
+  relationships_max_tokens: 2000
+  max_ir_steps: 2
+
+  # ==========================================================
+  # Route B：HhsQuery 运行期直接读取的参数
+  # （建议这里也放一份，避免只写 graph 但 query 侧没读到）
+  # ==========================================================
+  enable_hypergraph_retrieval: true # false=Route A baseline, true=Route A + Route B
+  theme_top_k: 8
+  structure_top_k_chunk: 80
+
+  w_theme: 0.45
+  w_micro: 0.45
+  w_granularity: 0.10
+
+  # Route B 与 baseline 融合时的 structure 总权重
+  w_structure: 0.25 #0.15 0.25 0.35
+
+  # ==========================================================
+  # Route B merge 参数（原来写死在 _merge_baseline_with_structure 里）
+  # ==========================================================
+  merge_baseline_structure_agreement_bonus: 0.08
+  merge_theme_micro_agreement_bonus: 0.05
+  merge_baseline_rank_bonus_coef: 0.06
+  merge_structure_rank_bonus_coef: 0.04
+  merge_baseline_top3_anchor_bonus: 0.03
+  merge_structure_only_penalty_scale: 0.90
+  merge_structure_weight_scale_for_identity: 0.65
+
+
+# ==========================================================
+  # Route B：theme scoring 参数
+  # 对应 _retrieve_theme_scores()
+  # ==========================================================
+  theme_subject_exact_bonus: 2.0
+  theme_subject_token_overlap_bonus: 0.6
+
+  theme_term_weight_parent: 2.2
+  theme_term_weight_mixed: 1.6
+  theme_term_weight_leaf: 0.8
+
+  theme_query_term_weight: 1.0
+
+  theme_reasoning_intent_base_bonus: 0.6
+  theme_reasoning_intent_per_hit_bonus: 0.15
+  theme_summary_intent_base_bonus: 0.6
+  theme_summary_intent_per_hit_bonus: 0.15
+
+  theme_entity_exact_bonus: 1.0
+  theme_entity_token_overlap_bonus: 0.4
+
+  theme_size_bonus_small: 0.25
+  theme_size_bonus_medium: 0.15
+  theme_size_bonus_large: 0.05
+
+  theme_identity_penalty_scale: 0.85
+
+  # ==========================================================
+  # Route B：micro scoring 参数
+  # 对应 _entity_to_micro_expansion()
+  # ==========================================================
+  micro_entity_seed_default_bonus: 0.55
+  micro_entity_seed_subject_bonus: 0.80
+  micro_entity_seed_first_term_bonus: 0.65
+
+  micro_subject_exact_bonus: 0.8
+  micro_subject_token_overlap_bonus: 0.3
+  micro_query_token_overlap_bonus: 0.2
+
+  micro_size_bonus_small: 0.20
+  micro_size_bonus_medium: 0.28
+  micro_size_bonus_large: 0.15
+  micro_size_bonus_xlarge: 0.05
+
+  micro_parent_scale: 0.85
+  micro_leaf_scale: 1.05
+
+  micro_chunk_subject_exact_bonus: 0.9
+  micro_chunk_subject_overlap_bonus: 0.35
+  micro_chunk_entity_overlap_bonus: 0.35
+  micro_chunk_subject_hit_unit_bonus: 0.15
+  micro_chunk_subject_hit_max_bonus: 0.4
+  micro_chunk_no_entity_penalty_scale: 0.85
+
+  # ===== Route B v2: post-merge identity rerank =====
+  routeb_enable_postmerge_identity_rerank: true #false true
+  routeb_identity_rerank_top_n: 30
+
+  routeb_identity_exact_bonus: 0.22
+  routeb_identity_all_tokens_bonus: 0.10
+  routeb_identity_title_exact_bonus: 0.18
+
+  routeb_identity_surname_only_penalty: 0.10
+  routeb_identity_disambig_penalty: 0.20
+  routeb_identity_list_penalty: 0.12
+  routeb_identity_family_penalty: 0.12
+  routeb_identity_other_person_penalty: 0.10
+
+  routeb_identity_structure_boost_scale: 0.60
+  routeb_identity_baseline_anchor_bonus: 0.03
+  # ===== Route B only: occupation voting gate =====
+  routeb_occ_vote_enable_gate: true #false true
+  routeb_occ_vote_weak_page_scale: 0.25
+  routeb_occ_vote_reject_page_scale: 0.0
+  routeb_occ_vote_same_name_min_pages: 2
+  routeb_occ_use_extraction_v2: true # false| true 默认为false，true
+
+  routeb_occ_v1_backup_scale: 0.65 #0.65 | 0.80
+  routeb_occ_max_v1_backup: 2 #2 | 3
+
+  # ===== Evidence Aggregation v1 =====
+  ea_top_k_chunks: 8
+  ea_rank_bonus_coef: 0.10
+  ea_chunk_score_coef: 0.20
+  ea_title_hint_bonus: 0.20
+# RouteB occupation: compound phrase split patch
+  routeb_occ_split_compound_enable: true
+  routeb_occ_split_compound_max_parts: 4
+  # RouteB occupation: protected compound / tie-break
+  routeb_occ_protected_compound_enable: true
+  routeb_occ_specific_tiebreak_bonus: 5e-4
+
+  # ===== Week 1: SAEA =====
+  routeb_enable_saea: true
+  saea_cross_page_bonus: 0.12  # 0.12 |0.18
+  saea_broad_suppress_scale: 0.85
+  saea_page_conf_min: 0.0
+  # ===== Week 2: RouteB reasoning =====
+  routeb_enable_reasoning: true
+
+  routeb_reason_merge_weight: 0.25 #0.6对于第一版week2来说太强了，降到0.25
+
+  routeb_reason_alpha: 0.20
+  routeb_reason_beta: 0.30
+  routeb_reason_gamma: 0.30
+  routeb_reason_delta: 0.20
+  routeb_reason_subject_bonus: 0.10
+  routeb_reason_cross_gran_bonus: 0.10
+  routeb_reason_multi_path_bonus: 0.08
+  routeb_reason_theme_top_k: 8
+  routeb_reason_micro_top_k: 12
+  routeb_reason_path_top_k: 50
+  routeb_reason_chunk_top_k: 20
+
+  routeb_reason_identity_coef: 0.35
+
+  routeb_reason_min_path_score: 0.15
+  routeb_reason_max_paths_per_seed: 8
+  routeb_reason_max_paths_per_chunk: 4
+  routeb_reason_top_m_paths_per_chunk: 2
+  routeb_reason_diversity_bonus: 0.03
+
+  routeb_reason_chunk_zero_prior: 0.05
+
+  # ==========================================================
+  # Path-level metrics (PTR / AER / PCS)
+  # ==========================================================
+  path_metrics:
+    enable_pcs: true
+    pcs_bridge_weight: 0.1
+    pcs_title_weight: 0.25
+    pcs_subject_weight: 0.25
+    pcs_answer_weight: 0.4
+
+  #查询阶段的动态检索 top-k / 候选选择性
+  dynamic_retrieval:
+    enable_selectivity_control: true
+    base_dynamic_top_k: 10
+    min_dynamic_top_k: 5
+    max_dynamic_top_k: 30
+    density_high_threshold: 0.35
+    touched_theme_high_threshold: 4
+    scv_risk_high_threshold: 0.4
+
+  # ==========================================================
+  # debug
+  # ==========================================================
+  debug_top_k: 10
+
+
+# ===== task-aware retrieval profiles =====
+# 仅作为查询侧默认档位说明；真正执行时由 TaskSpec / RetrievalPlan 落地
+  query_task_profiles:
+    short_factoid:
+      routea_weight: 0.70
+      routeb_weight: 0.30
+      reasoning_intensity: 0.15
+      evidence_intensity: 0.70
+    multi_hop:
+      routea_weight: 0.35
+      routeb_weight: 0.65
+      reasoning_intensity: 0.85
+      evidence_intensity: 0.80
+    long_doc:
+      routea_weight: 0.45
+      routeb_weight: 0.55
+      reasoning_intensity: 0.55
+      evidence_intensity: 0.75

@@ -1,0 +1,1 @@
+以2WikiMultiHopQA小规模证据接入测试中的问题“Who is the spouse of the director of film Aladdin Aur Jadui Chirag?”为例，系统需先确定电影导演，再查询该导演的配偶。实际生成上下文中的证据E1指出该电影由Homi Wadia执导，证据E2指出Homi Wadia的配偶为Fearless Nadia，因而形成“电影---导演---配偶”的两跳支持链。两份标注支持文档均出现在生成上下文中，预测答案为“Fearless Nadia”，与参考答案一致，EM和F1均为1。运行记录将电影证据对应的片段列入动态片段集合，表明接入后的证据参与了本次上下文组织。该案例展示证据接入后支持链的组织与利用，不涉及事实修改，也不用于证明新旧答案切换或某一动态模块的独立贡献。

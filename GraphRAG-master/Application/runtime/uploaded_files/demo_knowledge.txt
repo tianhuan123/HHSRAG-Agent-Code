@@ -1,0 +1,16 @@
+The Eiffel Tower is located in Paris.
+Paris is the capital city of France.
+France is a country in Europe.
+The president of France resides in the Élysée Palace.
+The Élysée Palace was built in 1722.
+The Seine River flows through Paris.
+The Eiffel Tower was completed in 1889.
+Gustave Eiffel designed the Eiffel Tower.
+The Louvre Museum is located in Paris.
+The Louvre Museum contains the Mona Lisa.
+The Mona Lisa was painted by Leonardo da Vinci.
+Leonardo da Vinci was born in Italy.
+Italy is a country in Europe.
+The capital city of Italy is Rome.
+Rome contains the Colosseum.
+The Colosseum was completed in 80 AD.

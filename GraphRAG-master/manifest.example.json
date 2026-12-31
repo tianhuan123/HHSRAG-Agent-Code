@@ -1,0 +1,9 @@
+{
+  "dataset": "HotpotQA",
+  "fresh_engine_confirmed": true,
+  "old_questions_unaffected": true,
+  "initial_docs": ["Alice works in Paris. Bob works in Rome."],
+  "update_docs": ["Alice now works in Berlin; the prior Paris assignment is no longer current."],
+  "old_questions": [{"id": "old-1", "question": "Where does Bob work?", "answers": ["Rome"]}],
+  "updated_questions": [{"id": "updated-1", "question": "Where does Alice currently work?", "answers": ["Berlin"]}]
+}

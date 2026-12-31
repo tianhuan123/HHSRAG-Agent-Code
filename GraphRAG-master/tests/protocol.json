@@ -1,0 +1,29 @@
+{
+  "initial_docs": 5000,
+  "update_docs": 100,
+  "old_questions": 100,
+  "new_questions": 100,
+  "dataset_label": "2WikiMultiHopQA",
+  "protocol": {
+    "type": "evidence_arrival",
+    "seed": 49,
+    "holdout": "one",
+    "facts_modified": false,
+    "uses_real_timestamps": false,
+    "old_question_check": "all annotated support documents remain in initial corpus",
+    "semantic_noninterference_manually_verified": false,
+    "fresh_engine_confirmed_note": "run with fresh-engine factory; this flag does not inspect disk",
+    "pre_update_answerability": "at least one annotated supporting document withheld; no guarantee all alternate evidence absent",
+    "llm_evidence_used": false,
+    "split_purpose": "validation_after_code_freeze",
+    "excluded_question_count": 180,
+    "smoke_subset": {
+      "seed": 45,
+      "source_initial_docs": 54857,
+      "source_update_docs": 100,
+      "required_support_retained": true,
+      "purpose": "pipeline smoke test; not formal benchmark results"
+    }
+  },
+  "note": "Structural validation only; does not certify semantic evidence or dataset identity"
+}

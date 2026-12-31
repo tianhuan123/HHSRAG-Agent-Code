@@ -1,0 +1,13 @@
+{
+  "stage": "new_after",
+  "question_id": "2WikiMultiHopQA:71530df00bdb11eba7f7acde48001122",
+  "question": "Who is the spouse of the director of film Aladdin Aur Jadui Chirag?",
+  "gold_answers": [
+    "Fearless Nadia"
+  ],
+  "prediction": "Fearless Nadia",
+  "em": 1.0,
+  "f1": 1.0,
+  "latency_sec": 5.308007700000417,
+  "status": "ok"
+}

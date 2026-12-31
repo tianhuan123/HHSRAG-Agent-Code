@@ -1,0 +1,14 @@
+[
+  {
+    "id": "doc_000001",
+    "title": "demo_knowledge",
+    "content": "The Eiffel Tower is located in Paris.\nParis is the capital city of France.\nFrance is a country in Europe.\nThe president of France resides in the Élysée Palace.\nThe Élysée Palace was built in 1722.\nThe Seine River flows through Paris.\nThe Eiffel Tower was completed in 1889.\nGustave Eiffel designed the Eiffel Tower.\nThe Louvre Museum is located in Paris.\nThe Louvre Museum contains the Mona Lisa.\nThe Mona Lisa was painted by Leonardo da Vinci.\nLeonardo da Vinci was born in Italy.\nItaly is a country in Europe.\nThe capital city of Italy is Rome.\nRome contains the Colosseum.\nThe Colosseum was completed in 80 AD.",
+    "source_file": "demo_knowledge.txt",
+    "source_type": "txt",
+    "source_path": "D:\\Program Files (x86)\\pythonTest\\GraphRAG-master\\Application\\runtime\\uploaded_files\\demo_knowledge.txt",
+    "metadata": {
+      "upload_time": "2026-06-27 23:00:31",
+      "file_size": 632
+    }
+  }
+]

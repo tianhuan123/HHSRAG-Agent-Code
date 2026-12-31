@@ -1,0 +1,28 @@
+{
+  "system_name": "基于超图检索增强生成的智能问答系统V1.0",
+  "version": "V1.0",
+  "created_at": "2026-06-23 18:54:18",
+  "retrieval": {
+    "top_k": 10,
+    "enable_routeb": true,
+    "enable_qsds": true
+  },
+  "embedding": {
+    "model_name": "all-MiniLM-L6-v2",
+    "embedding_dim": 384
+  },
+  "llm": {
+    "provider": "openai_compatible",
+    "api_base": "http://localhost:8000/v1",
+    "model_name": "openai-compatible-model"
+  },
+  "paths": {
+    "uploaded_files": "Application/runtime/uploaded_files",
+    "parsed_docs": "D:\\Program Files (x86)\\pythonTest\\GraphRAG-master\\Application\\runtime\\parsed_docs",
+    "knowledge_base": "D:\\Program Files (x86)\\pythonTest\\GraphRAG-master\\Application\\runtime\\knowledge_base",
+    "graph_cache": "D:\\Program Files (x86)\\pythonTest\\GraphRAG-master\\Application\\runtime\\graph_cache",
+    "vector_index": "Application/runtime/vector_index",
+    "query_logs": "Application/runtime/query_logs"
+  },
+  "updated_at": "2026-06-23 19:52:55"
+}

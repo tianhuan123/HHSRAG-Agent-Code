@@ -1,0 +1,7 @@
+2025-10-17 10:42:34.698 | INFO     | Core.Storage.JsonKVStorage:load:70 - Load KV ./exp\PopQa\kg_graph\community_storage_community_node_map.json with 0 data
+2025-10-17 10:42:34.698 | ERROR    | Core.Community.LeidenCommunity:_load_cluster_map:351 - ❌ Failed to load community <-> node map.
+2025-10-17 10:42:34.699 | INFO     | Core.Community.LeidenCommunity:_clustering:79 - Each level has communities: {0: 7, 1: 4}
+2025-10-17 10:42:34.700 | INFO     | Core.Storage.JsonKVStorage:persist:62 - Write KV ./exp\PopQa\kg_graph\community_storage_community_node_map.json with 64 data
+2025-10-17 10:42:34.700 | INFO     | Core.Community.BaseCommunity:generate_community_report:30 - Generating community report...
+2025-10-17 10:42:34.700 | INFO     | Core.Storage.JsonKVStorage:load:70 - Load KV ./exp\PopQa\kg_graph\community_storage_community_report.json with 0 data
+2025-10-17 10:42:34.701 | ERROR    | Core.Community.LeidenCommunity:_load_community_report:324 - Failed to load community report.

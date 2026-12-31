@@ -1,0 +1,21 @@
+{
+  "initial_docs": 600,
+  "update_docs": 9,
+  "old_questions": 10,
+  "new_questions": 10,
+  "dataset_label": "2WikiMultiHopQA",
+  "protocol": {
+    "type": "evidence_arrival",
+    "seed": 42,
+    "holdout": "one",
+    "facts_modified": false,
+    "uses_real_timestamps": false,
+    "old_question_check": "all annotated support documents remain in initial corpus",
+    "semantic_noninterference_manually_verified": false,
+    "fresh_engine_confirmed_note": "run with fresh-engine factory; this flag does not inspect disk",
+    "pre_update_answerability": "at least one annotated supporting document withheld; no guarantee all alternate evidence absent",
+    "evidence_mapping_file": "evidence_llm_review.json",
+    "llm_evidence_used": true
+  },
+  "note": "Structural validation only; does not certify semantic evidence or dataset identity"
+}
