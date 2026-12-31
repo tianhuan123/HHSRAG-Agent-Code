@@ -82,5 +82,4 @@ Agent 根据查询计划选择初始检索路径，并在每轮检索后调用 Q
 - **Agent 决策质量**：路由准确率、缺口诊断准确率、逐步证据命中率、工具调用正确率和拒答准确率。
 - **执行效率**：平均工具调用次数、检索轮数、Token 消耗及端到端延迟。
 
-对照实验比较 Vanilla RAG、固定流程 HHS-RAG、加入路由或迭代检索的变体，以及完整 Agentic HHS-RAG；消融实验分析 QSDS 反馈、证据账本、重试控制和引用校验的作用。评测数据集可覆盖 HotpotQA、MuSiQue、2WikiMultiHopQA、PopQA 和 QuALITY，具体实验范围以实际执行记录为准。
 
